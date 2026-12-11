@@ -1,5 +1,7 @@
 # 给小舟连的生日信 · 米塔风
 
+线上地址：<https://baixiong20070820.github.io/birthday-card/>
+
 一张单文件的动态交互生日贺卡。六幕，从甜到暗：前半段是粉红奶油味的「MITA·OS」小应用，海面上方有极光，最后一幕掉进红黑的夜。全部用 HTML / CSS / Canvas / 内联 SVG 手写，不依赖任何外部字体、图片或音频，双击就能离线打开。
 
 > 这一版是按 Steam 游戏《米塔》（MiSide）那种「粉色 UI + CRT 故障」的味道做的，但没往恋爱/病娇那边走——就是一张给朋友的生日卡。前一版深夜霓虹风留在 `backup/index-neon.html`，带爱心元素的那版留在 `backup/index-mita-hearts.html`，想换回去直接覆盖 `index.html`。

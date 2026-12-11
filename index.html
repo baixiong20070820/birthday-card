@@ -647,7 +647,7 @@ body[data-stage="0"] .chapters{opacity:0;pointer-events:none}
 }
 /* ============================================================
    米塔风界面层 · MITA OS
-   甜粉奶油 × 樱桃红 × CRT 故障 / 一颗心形太阳
+   甜粉奶油 × 樱桃红 × 极光 / CRT 扫描线
    ============================================================ */
 
 :root{
@@ -769,27 +769,6 @@ body::before{
 .toast b{color:var(--pink-2)}
 @keyframes toastIn{to{transform:translate(-50%,0);opacity:1}}
 @keyframes toastOut{to{transform:translate(-50%,-14px);opacity:0}}
-
-/* ── 故障闪层 ── */
-.glitch-veil{position:fixed;inset:0;z-index:11;pointer-events:none;opacity:0;mix-blend-mode:screen}
-.glitch-veil i{
-  position:absolute;left:0;right:0;height:9%;
-  background:linear-gradient(90deg,rgba(255,45,111,.45),rgba(0,229,255,.22) 46%,rgba(255,255,255,.4));
-  transform:translateX(-100%);
-}
-.glitch-veil i:nth-child(1){top:21%}
-.glitch-veil i:nth-child(2){top:47%;height:5%}
-.glitch-veil i:nth-child(3){top:70%}
-body.glitching .glitch-veil{opacity:1}
-body.glitching .glitch-veil i{animation:tear .38s steps(3) both}
-body.glitching .stage.is-active{animation:glitchStage .4s steps(2,end) both}
-@keyframes tear{0%{transform:translateX(-100%)}38%{transform:translateX(16%)}68%{transform:translateX(-7%)}100%{transform:translateX(100%)}}
-@keyframes glitchStage{
-  0%,100%{transform:none;filter:none}
-  20%{transform:translate(-3px,1px);filter:drop-shadow(3px 0 rgba(255,45,111,.85)) drop-shadow(-3px 0 rgba(0,229,255,.7))}
-  46%{transform:translate(3px,-1px);filter:drop-shadow(-3px 0 rgba(255,45,111,.85)) drop-shadow(3px 0 rgba(0,229,255,.7))}
-  72%{transform:translate(-1px,0);filter:none}
-}
 
 /* ── 文字气压 ── */
 .press .pch{
@@ -1229,7 +1208,6 @@ body.stage-night .grain{opacity:.9;background-image:
 }
 @media (prefers-reduced-motion:reduce){
   .toast{animation:none;opacity:1;transform:translate(-50%,0)}
-  body.glitching .stage.is-active,body.glitching .glitch-veil i{animation:none!important}
 }
 
 </style>
@@ -1263,7 +1241,6 @@ body.stage-night .grain{opacity:.9;background-image:
   <span class="osbar-right"><span class="sig"><i></i><i></i><i></i></span> 12:12</span>
 </header>
 <div class="toast" aria-hidden="true"><i>✦</i><span>系统消息 · 今日寿星 <b>小舟连</b> 已上线</span></div>
-<div class="glitch-veil" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <!-- 01 信封 -->
 <section class="stage stage--seal is-active" data-stage="0" aria-label="第一幕：一封信">
@@ -2669,27 +2646,13 @@ body.stage-night .grain{opacity:.9;background-image:
 
 
   /* ═══════════════════════════════════════════════════
-     米塔风：切幕故障闪 + 终章入夜
+     终章入夜
      ═══════════════════════════════════════════════════ */
   (() => {
     const body = document.body;
-    let cur = body.dataset.stage;
-    let t = 0;
-    const flick = () => {
-      if (reduced) return;
-      body.classList.add('glitching');
-      clearTimeout(t);
-      t = setTimeout(() => body.classList.remove('glitching'), 420);
-    };
     new MutationObserver(() => {
-      const now = body.dataset.stage;
-      if (now === cur) return;
-      cur = now;
-      const night = now === '5';
-      body.classList.toggle('stage-night', night);
-      setTimeout(flick, 240);
+      body.classList.toggle('stage-night', body.dataset.stage === '5');
     }).observe(body, { attributes: true, attributeFilter: ['data-stage'] });
-    setInterval(() => { if (Math.random() < .55) flick(); }, 17000);
   })();
 
   /* ── 启动 ── */
